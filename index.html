@@ -187,13 +187,20 @@ drawText();
 }
 
 function shareCard(){
-update();
-const text=encodeURIComponent($("showOccasion").textContent+
-"\n"+$("showMessage").textContent+
-"\nFrom: "+$("showName").textContent);
-window.open("https://wa.me/?text="+text,"_blank");
+  const cardData = {
+    name: $("name").value,
+    message: $("message").value,
+    occasion: $("occasion").value,
+    theme: $("theme").value
+  };
+
+  const encoded = btoa(
+    unescape(encodeURIComponent(JSON.stringify(cardData)))
+  );
+
+  const link = location.origin + location.pathname + "#gift=" + encoded;
+
+  const text = "🎁 Someone sent you a surprise! Open your gift here:\n" + link;
+
+  window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
 }
-update();
-</script>
-</body>
-</html>

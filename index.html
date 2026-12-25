@@ -102,9 +102,8 @@ footer{text-align:center;padding:30px;background:#f4e8ed;color:#72576a}
 <p style="text-align:center">Tap the gift to reveal a special message.</p>
 <div class="gift" onclick="openGift()">🎁</div>
 <div id="surprise">
-<h2>✨ A Special Message ✨</h2>
-<p id="giftMessage"></p>
-<strong id="giftName"></strong>
+<h2>✨ A Special Surprise ✨</h2>
+<div id="giftCard"></div>
 </div>
 </section>
 
@@ -143,9 +142,10 @@ reader.readAsDataURL(file);
 });
 
 function openGift(){
-update();
-$("surprise").style.display="block";
-$("surprise").scrollIntoView({behavior:"smooth"});
+  update();
+  $("giftCard").innerHTML = $("card").outerHTML;
+  $("surprise").style.display = "block";
+  $("surprise").scrollIntoView({behavior:"smooth"});
 }
 
 function downloadCard(){

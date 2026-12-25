@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PatraPop - Design Your Moments</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:#fffaf4;color:#35243b}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:bold;color:#8b5575}
+nav a{color:#59445a;text-decoration:none;margin-left:15px}
+.hero{text-align:center;padding:65px 20px 45px;background:linear-gradient(135deg,#f9e9e9,#fff5df)}
+.hero h1{font-size:clamp(38px,8vw,65px);margin:10px}
+.hero p{font-size:17px;color:#745f70}
+button{border:0;border-radius:25px;padding:13px 23px;background:#875477;color:white;font-size:15px;cursor:pointer}
+button:hover{opacity:.85}
+section{padding:40px 18px;max-width:1000px;margin:auto}
+h2{text-align:center;font-size:30px}
+.editor{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.panel,.preview{background:white;border:1px solid #ead9e2;border-radius:20px;padding:22px;box-shadow:0 8px 25px #70405a12}
+label{display:block;margin:14px 0 6px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #dfcbd7;border-radius:10px;background:#fffdfb;font:15px Arial}
+textarea{min-height:90px}
+.card{background:linear-gradient(145deg,#fff0e8,#f5e0ef);border:5px double #d6a96b;border-radius:18px;min-height:320px;padding:25px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.card h3{font-size:29px;margin:10px}
+.card p{line-height:1.6;white-space:pre-wrap}
+#photo{max-width:100%;max-height:140px;border-radius:12px;object-fit:cover}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.secondary{background:#eadde7;color:#573d55}
+.gift{font-size:75px;cursor:pointer;text-align:center;margin:15px}
+#surprise{display:none;text-align:center;padding:25px;background:#fff0e8;border-radius:18px;margin-top:15px}
+footer{text-align:center;padding:30px;background:#f4e8ed;color:#72576a}
+@media(max-width:650px){.editor{grid-template-columns:1fr}header{padding:18px}nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ PatraPop</div>
+<nav><a href="#home">Home</a><a href="#create">Create Card</a></nav>
+</header>
+
+<div class="hero" id="home">
+<p>✧ MAKE EVERY MOMENT SPECIAL ✧</p>
+<h1>Design Your Moments</h1>
+<p>Beautiful cards. Personal messages. Little moments of magic.</p>
+<button onclick="document.getElementById('create').scrollIntoView({behavior:'smooth'})">Create Your Card →</button>
+</div>
+
+<section id="create">
+<h2>Create Your Card</h2>
+<div class="editor">
+<div class="panel">
+<label>Your Name</label>
+<input id="name" placeholder="Enter your name" value="Sunny">
+
+<label>Your Message</label>
+<textarea id="message">Wishing you happiness, love and lots of smiles!</textarea>
+
+<label>Choose Occasion</label>
+<select id="occasion">
+<option>Happy Birthday</option>
+<option>Happy Anniversary</option>
+<option>Wedding Wishes</option>
+<option>Happy Diwali</option>
+<option>Best Wishes</option>
+<option>Friendship</option>
+</select>
+
+<label>Upload Your Photo</label>
+<input type="file" id="upload" accept="image/*">
+
+<label>Choose Card Colour</label>
+<select id="theme">
+<option value="pink">Rose Pink</option>
+<option value="gold">Golden Cream</option>
+<option value="purple">Royal Purple</option>
+</select>
+</div>
+
+<div class="preview">
+<h3 style="text-align:center">Live Preview</h3>
+<div class="card" id="card">
+<div>✧ ✦ ✧</div>
+<h3 id="showOccasion">Happy Birthday</h3>
+<img id="photo" style="display:none">
+<p id="showMessage">Wishing you happiness, love and lots of smiles!</p>
+<strong id="showName">Sunny</strong>
+<p>✧ With love ✧</p>
+</div>
+<div class="actions">
+<button onclick="downloadCard()">Download Card ↓</button>
+<button class="secondary" onclick="shareCard()">Share ↗</button>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<h2>A Little Surprise 🎁</h2>
+<p style="text-align:center">Tap the gift to reveal a special message.</p>
+<div class="gift" onclick="openGift()">🎁</div>
+<div id="surprise">
+<h2>✨ A Special Message ✨</h2>
+<p id="giftMessage"></p>
+<strong id="giftName"></strong>
+</div>
+</section>
+
+<footer>✦ PatraPop · Design Your Moments ✦<br>Made with love</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+
+function update(){
+$("showName").textContent=$("name").value||"Your Name";
+$("showMessage").textContent=$("message").value;
+$("showOccasion").textContent=$("occasion").value;
+$("giftMessage").textContent=$("message").value;
+$("giftName").textContent=$("name").value;
+let colors={
+pink:"linear-gradient(145deg,#fff0e8,#f5e0ef)",
+gold:"linear-gradient(145deg,#fff7dc,#f5e6b8)",
+purple:"linear-gradient(145deg,#e9dcfa,#f7e5f2)"
+};
+$("card").style.background=colors[$("theme").value];
+}
+["name","message","occasion","theme"].forEach(id=>{
+$(id).addEventListener("input",update);
+$(id).addEventListener("change",update);
+});
+
+$("upload").addEventListener("change",function(){
+const file=this.files[0];
+if(!file)return;
+const reader=new FileReader();
+reader.onload=e=>{
+$("photo").src=e.target.result;
+$("photo").style.display="block";
+};
+reader.readAsDataURL(file);
+});
+
+function openGift(){
+update();
+$("surprise").style.display="block";
+$("surprise").scrollIntoView({behavior:"smooth"});
+}
+
+function downloadCard(){
+const card=$("card");
+const canvas=document.createElement("canvas");
+const ctx=canvas.getContext("2d");
+canvas.width=900;canvas.height=900;
+ctx.fillStyle="#fff0e8";ctx.fillRect(0,0,900,900);
+ctx.strokeStyle="#c49b68";ctx.lineWidth=12;ctx.strokeRect(25,25,850,850);
+ctx.textAlign="center";
+ctx.fillStyle="#593b54";
+ctx.font="bold 48px Georgia";
+ctx.fillText($("showOccasion").textContent,450,180);
+const drawText=()=>{
+ctx.font="32px Georgia";
+let words=$("showMessage").textContent.split(" ");
+let line="",y=600;
+words.forEach(word=>{
+let test=line+word+" ";
+if(ctx.measureText(test).width>700){ctx.fillText(line,450,y);line=word+" ";y+=48;}
+else line=test;
+});
+ctx.fillText(line,450,y);
+ctx.font="bold 35px Georgia";
+ctx.fillText($("showName").textContent,450,760);
+const a=document.createElement("a");
+a.download="PatraPop-Card.png";
+a.href=canvas.toDataURL("image/png");
+a.click();
+};
+const photo=$("photo");
+if(photo.style.display!=="none"&&photo.complete&&photo.naturalWidth){
+ctx.drawImage(photo,300,220,300,250);
+}else{
+ctx.font="65px Georgia";
+ctx.fillText("✧ ✦ ✧",450,390);
+}
+drawText();
+}
+
+function shareCard(){
+update();
+const text=encodeURIComponent($("showOccasion").textContent+
+"\n"+$("showMessage").textContent+
+"\nFrom: "+$("showName").textContent);
+window.open("https://wa.me/?text="+text,"_blank");
+}
+update();
+</script>
+</body>
+</html>

@@ -225,3 +225,30 @@ function shareCard(){
 
   window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
 }
+
+  const params = location.hash;
+
+if (params.startsWith("#gift=")) {
+  try {
+    const data = JSON.parse(
+      decodeURIComponent(escape(atob(params.slice(6))))
+    );
+
+    $("name").value = data.name || "";
+    $("message").value = data.message || "";
+    $("occasion").value = data.occasion || "Happy Birthday";
+    $("theme").value = data.theme || "pink";
+
+    update();
+    $("giftCard").innerHTML = $("card").outerHTML;
+    $("surprise").style.display = "block";
+  } catch (e) {
+    update();
+  }
+} else {
+  update();
+}
+
+  </script>
+</body>
+</html>

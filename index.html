@@ -108,7 +108,29 @@ footer{text-align:center;padding:30px;background:#f4e8ed;color:#72576a}
 </section>
 
 <footer>✦ PatraPop · Design Your Moments ✦<br>Made with love</footer>
+const params = location.hash;
 
+if (params.startsWith("#gift=")) {
+  try {
+    const data = JSON.parse(
+      decodeURIComponent(escape(atob(params.slice(6))))
+    );
+
+    $("name").value = data.name || "";
+    $("message").value = data.message || "";
+    $("occasion").value = data.occasion || "Happy Birthday";
+    $("theme").value = data.theme || "pink";
+
+    update();
+    $("giftCard").innerHTML = $("card").outerHTML;
+    $("surprise").style.display = "block";
+  } catch (e) {
+    update();
+  }
+} else {
+  update();
+}
+  
 <script>
 const $=id=>document.getElementById(id);
 
@@ -116,8 +138,7 @@ function update(){
 $("showName").textContent=$("name").value||"Your Name";
 $("showMessage").textContent=$("message").value;
 $("showOccasion").textContent=$("occasion").value;
-$("giftMessage").textContent=$("message").value;
-$("giftName").textContent=$("name").value;
+
 let colors={
 pink:"linear-gradient(145deg,#fff0e8,#f5e0ef)",
 gold:"linear-gradient(145deg,#fff7dc,#f5e6b8)",
